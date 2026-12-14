@@ -3,12 +3,19 @@
 <h1 align="center">Pulso · 智慧工廠即時監控系統</h1>
 
 <p align="center">
+<a href="https://github.com/ghost47x/Pulso-/actions/workflows/ci.yml"><img src="https://github.com/ghost47x/Pulso-/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+<img src="https://img.shields.io/badge/PWA-installable%20%C2%B7%20offline-0ea5e9" alt="Installable PWA">
+<img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
+
+<p align="center">
 Smart factory monitoring for industrial IoT: live machine status, alerts, downtime,
 predictive maintenance and service bookings, in English and 繁體中文.
 </p>
 
 <p align="center">
-<a href="https://claude.ai/artifact/DnFGRQPYiYB2k54sshNjgr"><b>Live preview</b></a> ·
+<a href="https://ghost47x.github.io/Pulso-/"><b>Live site</b></a> ·
+<a href="https://claude.ai/artifact/DnFGRQPYiYB2k54sshNjgr">Preview</a> ·
 Demo login <code>demo@pulso.app</code> / <code>demo1234</code> ·
 Invite code <code>DEMO-2026</code>
 </p>
@@ -44,6 +51,10 @@ Server-Sent Events server for shared live data.
 - **Book a maintenance company.** Choose the machine, a service company that handles that
   machine type, a day (next 14 days, closed Sundays) and a free time slot. You get a
   confirmation with a reference number and a calendar file, and can change or cancel it.
+- **Install as an app.** Pulso is a Progressive Web App. On a phone choose *Add to Home
+  Screen* (or the **Install app** button in Chrome and Edge); it opens full screen and keeps
+  working offline, because a service worker (`sw.js`) stores every page, script, icon and
+  photo on the device.
 - **Reports.** Machine status, downtime log, OEE by line and bookings as CSV (opens in
   Excel with Chinese text intact), with download or copy.
 - **Machinery news.** Curated articles with links to the original publishers.
@@ -64,7 +75,7 @@ the views only use their small public functions.
 
 ```bash
 python3 -m http.server 8080      # then open http://localhost:8080
-npm test                         # 19 unit tests, Node 18+ (no packages to install)
+npm test                         # 24 unit tests, Node 18+ (no packages to install)
 ```
 
 Demo login: `demo@pulso.app` / `demo1234`. To join the demo company as a new user,
@@ -75,6 +86,16 @@ sign up and enter the invite code `DEMO-2026`.
 The site is fully static, so GitHub Pages can serve it as is: in the repository go to
 **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
 The site appears at `https://<user>.github.io/<repo>/` after a minute.
+
+### Automatic checks
+
+Every push and pull request runs `.github/workflows/ci.yml` on GitHub Actions: a syntax
+check of every JavaScript file, a manifest check, and the full test suite on Node 20 and 22.
+`tests/pwa.test.js` makes sure every file a page loads is in the offline cache and that all
+paths stay relative, so the app keeps working under the `/Pulso-/` subpath on GitHub Pages.
+
+When you change a cached file, bump `VERSION` at the top of `sw.js` so installed copies
+pick up the new release.
 
 ### Optional live data server
 
@@ -101,8 +122,10 @@ snapshot format.
 | `js/app.js` | Navigation, routing, live clock and events |
 | `js/setup.js`, `js/authpage.js`, `js/landing.js` | Page scripts |
 | `js/i18n.js`, `js/icons.js`, `js/photos.js`, `js/charts.js` | Text, Lucide icons, photo credits, SVG charts |
+| `manifest.webmanifest`, `sw.js`, `js/pwa.js` | Installable app: name and icons, offline cache, install button |
 | `tests/` | `node:test` unit tests |
-| `assets/` | Logo, favicon and machine photos |
+| `.github/workflows/ci.yml` | Runs the checks and tests on every push and pull request |
+| `assets/` | Logo, favicon, app icons and machine photos |
 | `docs/screenshots/` | Images used in this README |
 | `server/stream-server.mjs` | Optional live data server |
 

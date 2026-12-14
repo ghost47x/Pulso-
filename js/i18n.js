@@ -151,7 +151,7 @@ function setLang(l) {
 Object.assign(I18N.en, {
   st_running: 'Running', st_idle: 'Paused', st_warning: 'Needs attention', st_down: 'Stopped', st_maint: 'In maintenance',
   stx_running: 'Working normally.', stx_idle: 'Paused on purpose, for example to switch products.', stx_warning: 'Still working, but a reading is past its safe limit.', stx_down: 'Not working. Someone needs to check it.', stx_maint: 'Being serviced. It will restart by itself.',
-  login: 'Log in', signup: 'Sign up', getStarted: 'Get started', logout: 'Sign out',
+  installApp: 'Install app', login: 'Log in', signup: 'Sign up', getStarted: 'Get started', logout: 'Sign out',
   loginTitle: 'Welcome back', loginSub: 'Sign in to your factory workspace.', regTitle: 'Create your account', regSub: 'It takes less than a minute.',
   fName: 'Full name', fEmail: 'Email address', fPw: 'Password', fRole: 'Your job', fPwHint: 'At least 8 characters.', show: 'Show', hide: 'Hide',
   role_operator: 'Machine operator', role_supervisor: 'Shift supervisor', role_maintenance: 'Maintenance technician', role_manager: 'Plant manager',
@@ -205,7 +205,7 @@ Object.assign(I18N.en, {
 Object.assign(I18N.zh, {
   st_running: '運轉中', st_idle: '暫停中', st_warning: '需要注意', st_down: '已停機', st_maint: '維護中',
   stx_running: '運作正常。', stx_idle: '刻意暫停，例如換線。', stx_warning: '仍在運轉，但有數值超出安全上限。', stx_down: '沒有運轉，需要有人檢查。', stx_maint: '正在保養，完成後會自動重新啟動。',
-  login: '登入', signup: '註冊', getStarted: '免費開始', logout: '登出',
+  installApp: '安裝 App', login: '登入', signup: '註冊', getStarted: '免費開始', logout: '登出',
   loginTitle: '歡迎回來', loginSub: '登入你的工廠工作區。', regTitle: '建立帳號', regSub: '不到一分鐘即可完成。',
   fName: '姓名', fEmail: '電子郵件', fPw: '密碼', fRole: '你的職務', fPwHint: '至少 8 個字元。', show: '顯示', hide: '隱藏',
   role_operator: '機台操作員', role_supervisor: '值班主管', role_maintenance: '維修技術員', role_manager: '廠長',
