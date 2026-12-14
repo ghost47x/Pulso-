@@ -7,6 +7,13 @@
 <meta name="claude:search" content="Pulso is a dark-themed industrial IoT SaaS website for smart factory monitoring (智慧工廠即時監控系統), with a landing page and a live dashboard. It shows simulated machine readings, alerts, downtime, predictive maintenance and OEE analytics, with real photos of CNC, robot, SMT, reflow and molding equipment. English and Traditional Chinese.">
 <meta name="description" content="Pulso streams machine data from the factory floor, raises alerts and predicts maintenance. English and Traditional Chinese.">
 <link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#09090f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pulso">
+<script src="js/pwa.js" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/core/store.js"></script>
@@ -22,6 +29,7 @@
       <a href="#machines" data-i18n="navMachines">Machines</a>
     </nav>
     <div class="right">
+      <button class="tbtn" data-install-btn data-i18n="installApp" hidden>Install app</button>
       <button class="tbtn" data-theme-btn></button>
       <button class="tbtn" id="langbtn" data-lang-btn>中文</button>
       <a class="tlink" href="login.html" id="loginlink" data-i18n="login">Log in</a>
