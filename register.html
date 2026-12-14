@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign up · Pulso</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/core/store.js"></script>
+<script src="js/core/theme.js"></script>
+</head>
+<body class="authpage" data-page="register">
+<div class="glow" aria-hidden="true"></div>
+<main class="authwrap">
+  <div class="authtop">
+    <a class="wordmark" href="index.html"><span class="brand" role="img" aria-label="Pulso"><i class="b-ink"></i><i class="b-acc"></i></span></a>
+    <span class="row0"><button class="tbtn" data-theme-btn></button><button class="tbtn" id="langbtn" data-lang-btn>中文</button></span>
+  </div>
+  <div class="card authcard">
+    <h1 data-i18n="regTitle"></h1>
+    <p class="muted" data-i18n="regSub"></p>
+    <div class="err" id="err" role="alert" hidden></div>
+    <form id="form" novalidate>
+        <div class="fld"><label for="name" data-i18n="fName">Full name</label><input id="name" type="text" autocomplete="name" required></div>
+        <div class="fld"><label for="email" data-i18n="fEmail">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="fld"><div class="lrow"><label for="pw" data-i18n="fPw">Password</label><button type="button" class="link" id="showpw" data-i18n="show">Show</button></div><input id="pw" type="password" autocomplete="new-password" minlength="8" required><small data-i18n="fPwHint"></small></div>
+        <div class="fld"><label for="role" data-i18n="fRole">Your job</label><select id="role"></select></div>
+      <button class="btn big full" type="submit" id="submit" data-i18n="createAcct"></button>
+    </form>
+    <div class="or"><span></span></div>
+    <button class="btn ghost full" id="demo" type="button" data-i18n="useDemo">Use the demo account</button>
+    <p class="hint" data-i18n="demoHint"></p>
+    <div class="alt"><span data-i18n="haveAcct"></span> <a href="login.html" data-i18n="login">Log in</a></div>
+  </div>
+  <p class="note2" data-i18n="acctNote"></p>
+  <a class="backhome" href="index.html" data-i18n="backHome"></a>
+</main>
+<script src="js/i18n.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/company.js"></script>
+<script src="js/authpage.js"></script>
+</body>
+</html>

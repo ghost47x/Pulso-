@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulso · Smart factory monitoring</title>
+<meta name="claude:search" content="Pulso is a dark-themed industrial IoT SaaS website for smart factory monitoring (智慧工廠即時監控系統), with a landing page and a live dashboard. It shows simulated machine readings, alerts, downtime, predictive maintenance and OEE analytics, with real photos of CNC, robot, SMT, reflow and molding equipment. English and Traditional Chinese.">
+<meta name="description" content="Pulso streams machine data from the factory floor, raises alerts and predicts maintenance. English and Traditional Chinese.">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/core/store.js"></script>
+<script src="js/core/theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="#"><span class="brand" role="img" aria-label="Pulso"><i class="b-ink"></i><i class="b-acc"></i></span></a>
+    <nav aria-label="Page sections">
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#preview" data-i18n="navPreview">Preview</a>
+      <a href="#machines" data-i18n="navMachines">Machines</a>
+    </nav>
+    <div class="right">
+      <button class="tbtn" data-theme-btn></button>
+      <button class="tbtn" id="langbtn" data-lang-btn>中文</button>
+      <a class="tlink" href="login.html" id="loginlink" data-i18n="login">Log in</a>
+      <a class="btn" href="register.html" id="topcta" data-i18n="getStarted">Get started</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="bgphoto" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="pillbadge"><span id="i-pill"></span><span data-i18n="heroPill">Industrial IoT monitoring workspace</span></span>
+    <h1><span data-i18n="heroA">See every machine.</span><span class="grad" data-i18n="heroB">Fix problems before the line stops.</span></h1>
+    <p class="lead" data-i18n="heroP"></p>
+    <div class="ctas">
+      <a class="btn big" href="register.html" id="herocta"><span data-i18n="heroCtaFree">Create free account</span><span id="i-arrow"></span></a>
+      <a class="btn big ghost" href="login.html?demo=1" style="box-shadow:none" data-i18n="heroCtaDemo">Try the demo account</a>
+    </div>
+    <small data-i18n="heroSmall"></small>
+  </div>
+</section>
+
+<section class="preview" id="preview">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="window">
+    <div class="wbar"><i></i><i></i><i></i><span>Pulso / Dashboard</span></div>
+    <div class="wbody">
+      <div class="wside">
+        <span class="wordmark"><span class="brand" role="img" aria-label="Pulso"><i class="b-ink"></i><i class="b-acc"></i></span></span>
+        <p>WORKSPACE</p>
+        <div id="wnav"></div>
+      </div>
+      <div class="wmain">
+        <div class="h"><div><h2 data-i18n="pvTitle">Factory overview</h2><p data-i18n="pvSub"></p></div><span class="tag" data-i18n="pvBadge">Demo data</span></div>
+        <div class="wstats" id="wstats"></div>
+        <div class="wchart">
+          <div class="h"><b><span id="i-act"></span><span data-i18n="pvHealth">Machine health</span></b><span class="tag" id="wclock"></span></div>
+          <div class="vbars" id="vbars"></div>
+          <div class="vlabels" id="vlabels"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note" data-i18n="pvNote"></p>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="sechead"><p class="eyebrow" data-i18n="fEyebrow">What it does</p><h2 data-i18n="fTitle"></h2><p data-i18n="fSub"></p></div>
+    <div class="features" id="flist"></div>
+  </div>
+</section>
+
+<section class="sec" id="machines">
+  <div class="wrap">
+    <div class="sechead"><p class="eyebrow" data-i18n="mEyebrow">On the floor</p><h2 data-i18n="mTitle"></h2><p data-i18n="mSub"></p></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section class="sec" id="news" style="padding-top:0">
+  <div class="wrap">
+    <div class="sechead"><p class="eyebrow" data-i18n="navNews">News</p><h2 data-i18n="newsHomeT"></h2><p data-i18n="newsHomeP"></p></div>
+    <div class="newsgrid three" id="homenews"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sechead" style="margin-bottom:36px"><p class="eyebrow" data-i18n="tEyebrow">How it is built</p><h2 data-i18n="tTitle"></h2></div>
+    <div class="tech" id="tech"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta">
+    <span class="brand xl" role="img" aria-label="Pulso"><i class="b-ink"></i><i class="b-acc"></i></span>
+    <h2 data-i18n="ctaTitle">Watch the factory run.</h2>
+    <p data-i18n="ctaP"></p>
+    <a class="btn big" href="dashboard.html"><span data-i18n="ctaBtn">Open live dashboard</span><span class="i-arrow"></span></a>
+  </div>
+  <details class="credits" id="credits"><summary data-i18n="photoCredits">Photo credits</summary><ul id="creditlist"></ul></details>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="wordmark"><span class="brand" role="img" aria-label="Pulso"><i class="b-ink"></i><i class="b-acc"></i></span></span>
+    <span data-i18n="footer"></span>
+    <span>© 2026 Pulso</span>
+  </div>
+</footer>
+
+<script src="js/icons.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/company.js"></script>
+<script src="js/core/predict.js"></script>
+<script src="js/core/sim.js"></script>
+<script src="js/core/news-data.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · Pulso</title>
+<meta name="description" content="Pulso live factory dashboard: machine status, alerts, downtime, predictive maintenance and analytics.">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/i18n.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/theme.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/company.js"></script>
+<script>{const u=Company.ensureFor(Auth.current(),DEMO.email);if(!u)location.replace('login.html?next='+encodeURIComponent('dashboard.html'+location.hash));else if(!Company.get(u.companyId))location.replace('setup.html');else document.documentElement.dataset.ts=(u.prefs||{}).text||'m'}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<aside class="side">
+  <a class="wordmark" href="index.html"><span class="brand" role="img" aria-label="Pulso"><i class="b-ink"></i><i class="b-acc"></i></span></a>
+  <p data-i18n="workspace">Workspace</p>
+  <nav id="sidenav" aria-label="Dashboard sections"></nav>
+  <nav id="sidenav2" class="nav2" aria-label="Help and account"></nav>
+  <div class="bottom">
+    <div class="card plant"><b id="plantname"></b><span data-i18n="simNote"></span></div>
+    <a class="back" href="index.html" data-i18n="backSite">Back to website</a>
+  </div>
+</aside>
+
+<div class="dmain" id="dmain">
+  <header class="dhead">
+    <span class="crumb"><span data-i18n="workspace">Workspace</span> / <b id="crumb">Overview</b></span>
+    <a class="wordmark mob" href="index.html"><span class="brand" role="img" aria-label="Pulso"><i class="b-ink"></i><i class="b-acc"></i></span></a>
+    <div class="dtools">
+      <span class="live"><span class="dot"></span><span id="livetxt">Live</span><b id="clock">--:--</b></span>
+      <button class="tbtn" id="pausebtn"></button>
+      <button class="tbtn" id="speedbtn"></button>
+      <button class="tbtn" id="tsbtn"></button>
+      <button class="tbtn" data-theme-btn></button>
+      <button class="tbtn" id="langbtn" data-lang-btn>中文</button>
+      <button class="tbtn" id="helpbtn"></button>
+      <a class="uchip" href="#settings"></a>
+      <button class="tbtn" id="logout"></button>
+    </div>
+  </header>
+  <nav class="mnav" id="mnav" aria-label="Dashboard sections"></nav>
+
+  <div class="dcontent">
+    <section id="v-overview">
+      <div class="ptitle"><h1 id="greet">Factory overview</h1><p id="headsub"></p></div>
+      <div class="conn"><span class="dot"></span><span id="conntxt"></span></div>
+      <div class="card glance" id="glance" aria-live="polite"></div>
+      <div class="stats" id="kpis"></div>
+      <div class="card panel mb" id="floorwrap"><h3><span id="i-floor"></span><span data-i18n="floorMap">Floor map</span><span class="tag" id="headline"></span></h3>
+        <div class="legendrow"><span class="lt" data-i18n="legend">What the colors mean</span><span id="legend"></span></div>
+        <svg id="floor" viewBox="0 0 780 545" role="group" aria-label="Factory floor map"></svg></div>
+      <div class="card panel"><h3><span id="i-mach"></span><span data-i18n="machines">Machines</span><span class="tag" data-i18n="mapHint"></span></h3>
+        <div class="row"><button class="btn ghost sm" data-cards="all" data-i18n="allMachines">All machines</button><button class="btn ghost sm" data-cards="mine" data-i18n="myMachines">My machines</button><button class="btn ghost sm" data-cards="line" id="linefilter" hidden></button></div>
+        <p class="empty" id="nowatch" data-i18n="noWatch" hidden></p>
+        <div class="cards" id="cards"></div></div>
+    </section>
+
+    <section id="v-alerts" hidden>
+      <div class="ptitle"><h1 data-i18n="alertsTitle">Alerts</h1><p data-i18n="alertsSub"></p></div>
+      <div class="card panel" style="margin-top:28px">
+        <div class="row">
+          <button class="btn ghost sm" data-filter="open" data-i18n="filterOpen">Open</button>
+          <button class="btn ghost sm" data-filter="all" data-i18n="filterAll">All</button>
+          <span class="sp"></span>
+          <button class="btn sm" id="ackall" data-i18n="ackAll">Acknowledge all</button>
+        </div>
+        <div id="alertlist"></div>
+      </div>
+    </section>
+
+    <section id="v-downtime" hidden>
+      <div class="ptitle"><h1 data-i18n="downtimeTitle">Downtime</h1><p data-i18n="downtimeSub"></p></div>
+      <div class="stats" id="dt-stats"></div>
+      <div class="grid2">
+        <div class="card panel"><h3 data-i18n="dtByReason"></h3><div id="dt-reason"></div></div>
+        <div class="card panel"><h3 data-i18n="dtByMachine"></h3><div id="dt-machine"></div></div>
+      </div>
+      <div class="card panel"><h3 data-i18n="dtLog"></h3><div id="dt-log"></div></div>
+    </section>
+
+    <section id="v-maintenance" hidden>
+      <div class="ptitle"><h1><span data-i18n="maintTitle">Predictive maintenance</span> <span data-info="health"></span></h1><p data-i18n="maintSub"></p></div>
+      <div class="pmlist" id="pmlist" style="margin-top:28px"></div>
+    </section>
+
+    <section id="v-analytics" hidden>
+      <div class="ptitle"><h1 data-i18n="analyticsTitle">Historical analytics</h1><p data-i18n="analyticsSub"></p></div>
+      <div class="card panel mb" style="margin-top:28px">
+        <h3><span data-i18n="oee30"></span><span data-info="oee"></span></h3>
+        <div class="legend"></div>
+        <div id="oeechart"></div>
+        <details class="tbl"><summary data-i18n="viewTable">Show as table</summary><div class="scroll" id="oeetable"></div></details>
+      </div>
+      <div class="grid2">
+        <div class="card panel"><h3><span data-i18n="util7"></span><span data-info="util"></span></h3><div class="legend"></div><div id="util7"></div></div>
+        <div class="card panel"><h3><span data-i18n="mtbf"></span><span data-info="mtbf"></span></h3><div id="mtbf"></div></div>
+      </div>
+    </section>
+
+    <section id="v-service" hidden>
+      <div class="ptitle"><h1 data-i18n="serviceTitle">Book a maintenance company</h1><p data-i18n="serviceSub"></p></div>
+      <div class="bkgrid">
+        <div class="card panel" id="bk-form"></div>
+        <div class="card panel"><h3><span data-i18n="myAppts">Your appointments</span></h3><div id="bk-list"></div></div>
+      </div>
+    </section>
+
+    <section id="v-reports" hidden>
+      <div class="ptitle"><h1 data-i18n="reportsTitle">Reports</h1><p data-i18n="reportsSub"></p></div>
+      <div class="rpicks" id="rp-pick"></div>
+      <div class="card panel">
+        <h3><span id="rp-title"></span><span class="tag" id="rp-count"></span></h3>
+        <div class="row"><button class="btn" id="rp-dl"></button><button class="btn ghost" id="rp-copy"></button></div>
+        <div class="scroll" id="rp-preview"></div>
+        <p class="muted small" data-i18n="rpNote"></p>
+      </div>
+    </section>
+
+    <section id="v-news" hidden>
+      <div class="ptitle"><h1 data-i18n="newsTitle">Machinery news</h1><p data-i18n="newsSub"></p></div>
+      <div class="row" id="news-filters" style="margin-top:24px"></div>
+      <div class="newsgrid" id="news-list"></div>
+      <p class="muted small" id="news-updated"></p>
+    </section>
+
+    <section id="v-company" hidden>
+      <div class="ptitle"><p class="eyebrow" data-i18n="navCompany">Company</p><h1 id="co-name"></h1><p id="co-meta"></p></div>
+      <p class="rolenote" id="co-demo" hidden data-i18n="coDemoNote"></p>
+      <div class="stats" id="co-stats"></div>
+      <div class="grid2">
+        <div class="card panel"><h3 data-i18n="coConnected">Connected machines</h3><div id="co-machines"></div>
+          <a class="btn ghost" id="co-edit" href="setup.html?edit=1" data-i18n="coEdit">Edit lines and machines</a></div>
+        <div>
+          <div class="card panel mb"><h3 data-i18n="coInvite">Invite your team</h3><div id="co-invite"></div></div>
+          <div class="card panel mb"><h3 data-i18n="coTeam">Team</h3><div id="co-team"></div></div>
+          <div class="card panel"><h3 data-i18n="coHow">How machines connect</h3><p class="muted" data-i18n="coHowText"></p>
+            <button class="btn ghost danger sm" id="co-leave" data-i18n="coLeave">Switch company</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-help" hidden>
+      <div class="ptitle"><h1 data-i18n="helpTitle">Help and glossary</h1><p data-i18n="helpSub"></p></div>
+      <div class="card panel mb" style="margin-top:28px"><h3 data-i18n="legend"></h3><div class="legend2" id="legend2"></div></div>
+      <h2 class="h2s" data-i18n="howTitle">How do I…</h2>
+      <div class="faqs" id="howlist"></div>
+      <h2 class="h2s" data-i18n="glossary">Glossary</h2>
+      <div class="glossary" id="gloss"></div>
+      <button class="btn ghost" id="tourbtn" style="margin-top:24px"></button>
+    </section>
+
+    <section id="v-settings" hidden>
+      <div class="ptitle"><h1 data-i18n="setTitle">My account</h1><p data-i18n="setSub"></p></div>
+      <form id="s-form" class="grid2" style="margin-top:28px" novalidate>
+        <div class="card panel">
+          <h3 data-i18n="profile">Profile</h3>
+          <div class="who"><span class="avatar lg" id="s-avatar"></span><small class="muted" id="s-since"></small></div>
+          <div class="fld"><label for="s-name" data-i18n="fName"></label><input id="s-name" autocomplete="name"></div>
+          <div class="fld"><label for="s-email" data-i18n="fEmail"></label><input id="s-email" readonly></div>
+          <div class="fld"><label for="s-role" data-i18n="fRole"></label><select id="s-role"></select><small class="muted" id="s-rolehint"></small></div>
+          <div class="fld"><label for="s-line" data-i18n="fLine"></label><select id="s-line"></select></div>
+        </div>
+        <div class="card panel">
+          <h3 data-i18n="display">Display</h3>
+          <div class="fld"><label for="s-lang" data-i18n="language"></label><select id="s-lang"></select></div>
+          <div class="fld"><label for="s-theme" data-i18n="themeLabel"></label><select id="s-theme"></select></div>
+          <div class="fld"><span class="flabel" data-i18n="textSize"></span><div class="tsopts" id="s-ts"></div></div>
+          <button class="btn" type="submit" data-i18n="save">Save changes</button>
+          <p class="ok" id="s-ok" role="status" hidden></p>
+          <div class="dz"><h3 data-i18n="danger"></h3><p class="muted" data-i18n="acctNote"></p><button type="button" class="btn ghost danger" id="s-del"></button></div>
+        </div>
+      </form>
+    </section>
+
+    <p class="dfoot"><span data-i18n="footer"></span> <a href="index.html#credits" data-i18n="photoCredits">Photo credits</a></p>
+  </div>
+</div>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="dh" id="d-hero">
+    <div><h2><span id="d-title"></span><span id="d-status"></span></h2><p id="d-type"></p></div>
+    <button class="tbtn watchbtn" id="d-watch" type="button"></button>
+    <button class="x" id="d-close" aria-label="Close"></button>
+  </div>
+  <div class="db">
+    <p class="plain" id="d-plain"></p>
+    <div class="metrics" id="d-metrics"></div>
+    <div class="grid2" style="margin:0">
+      <div><h3 data-i18n="tempTrend"></h3><div id="d-temp"></div></div>
+      <div><h3 data-i18n="vibTrend"></h3><div id="d-vib"></div></div>
+    </div>
+    <div class="drul"><span id="d-rul"></span><span class="dacts"><button class="btn ghost" id="d-book"></button><button class="btn" id="d-maint">Schedule maintenance</button></span></div>
+    <p class="credit" id="d-credit"></p>
+  </div>
+</dialog>
+
+<dialog id="tour" class="tour" aria-label="Welcome tour">
+  <div id="tour-body"></div>
+  <div class="tour-f"><button class="btn ghost sm" id="tour-skip" type="button"></button><span class="sp"></span><button class="btn ghost" id="tour-back" type="button"></button><button class="btn" id="tour-next" type="button"></button></div>
+</dialog>
+<div id="pop" class="pop" role="dialog" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="js/icons.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/core/predict.js"></script>
+<script src="js/core/sim.js"></script>
+<script src="js/core/bookings.js"></script>
+<script src="js/core/report.js"></script>
+<script src="js/core/news-data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/ui/shared.js"></script>
+<script src="js/views/overview.js"></script>
+<script src="js/views/alerts.js"></script>
+<script src="js/views/downtime.js"></script>
+<script src="js/views/maintenance.js"></script>
+<script src="js/views/service.js"></script>
+<script src="js/views/analytics.js"></script>
+<script src="js/views/reports.js"></script>
+<script src="js/views/news.js"></script>
+<script src="js/views/company.js"></script>
+<script src="js/views/detail.js"></script>
+<script src="js/views/help.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "pulso",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Pulso smart factory monitoring: static web app with simulated machine data",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8080",
+    "stream": "node server/stream-server.mjs"
+  },
+  "license": "MIT"
+}
